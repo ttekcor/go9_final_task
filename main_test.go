@@ -5,7 +5,6 @@ import (
 	"testing"
 )
 
-// Тесты для функции generateRandomElements
 func TestGenerateRandomElements(t *testing.T) {
 	tests := []struct {
 		name     string
@@ -22,19 +21,18 @@ func TestGenerateRandomElements(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			result := generateRandomElements(tt.size)
-			
+
 			if tt.size <= 0 {
 				if len(result) != 0 {
 					t.Errorf("Ожидался пустой слайс для размера %d, получен слайс длиной %d", tt.size, len(result))
 				}
 				return
 			}
-			
+
 			if len(result) != tt.expected {
 				t.Errorf("Ожидался слайс длиной %d, получен слайс длиной %d", tt.expected, len(result))
 			}
-			
-			// Проверяем, что все числа положительные
+
 			for i, num := range result {
 				if num <= 0 {
 					t.Errorf("Элемент %d имеет неположительное значение: %d", i, num)
@@ -44,7 +42,6 @@ func TestGenerateRandomElements(t *testing.T) {
 	}
 }
 
-// Тесты для функции maximum
 func TestMaximum(t *testing.T) {
 	tests := []struct {
 		name     string
@@ -70,7 +67,6 @@ func TestMaximum(t *testing.T) {
 	}
 }
 
-// Тесты для функции maxChunks
 func TestMaxChunks(t *testing.T) {
 	tests := []struct {
 		name     string
@@ -95,11 +91,10 @@ func TestMaxChunks(t *testing.T) {
 	}
 }
 
-// Тест производительности для сравнения single-threaded и multi-threaded подходов
 func BenchmarkMaximum(b *testing.B) {
 	data := generateRandomElements(100000)
 	b.ResetTimer()
-	
+
 	for i := 0; i < b.N; i++ {
 		maximum(data)
 	}
@@ -108,25 +103,24 @@ func BenchmarkMaximum(b *testing.B) {
 func BenchmarkMaxChunks(b *testing.B) {
 	data := generateRandomElements(100000)
 	b.ResetTimer()
-	
+
 	for i := 0; i < b.N; i++ {
 		maxChunks(data)
 	}
 }
 
-// Тест корректности результатов между single-threaded и multi-threaded подходами
 func TestConsistency(t *testing.T) {
 	sizes := []int{1, 10, 100, 1000, 10000}
-	
+
 	for _, size := range sizes {
 		t.Run(fmt.Sprintf("Размер_%d", size), func(t *testing.T) {
 			data := generateRandomElements(size)
-			
+
 			singleResult := maximum(data)
 			multiResult := maxChunks(data)
-			
+
 			if singleResult != multiResult {
-				t.Errorf("Несоответствие результатов для размера %d: single=%d, multi=%d", 
+				t.Errorf("Несоответствие результатов для размера %d: single=%d, multi=%d",
 					size, singleResult, multiResult)
 			}
 		})
